@@ -1,0 +1,16 @@
+node_modules
+backend/node_modules
+dist
+.git
+.github
+*.log
+.env
+.env.*
+!.env.example
+backend/.env
+backend/uploads
+coverage
+.idea
+.vscode
+README.md
+docs

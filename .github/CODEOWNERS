@@ -1,0 +1,4 @@
+# Assign default reviewers once the GitHub team exists, e.g.:
+# * @oglo-digitale/developers
+#
+# Keep this file so the DevOps ownership path is ready.

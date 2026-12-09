@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "termId": 1,
+    "name": "New Flavors",
+    "slug": "new-flavors",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 11,
+    "termId": 11,
+    "name": "Trade Shows",
+    "slug": "trade-shows",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 12,
+    "termId": 12,
+    "name": "New Shelves",
+    "slug": "new-shelves",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 13,
+    "termId": 13,
+    "name": "Export Moves",
+    "slug": "export-moves",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 14,
+    "termId": 14,
+    "name": "Brand Drops",
+    "slug": "brand-drops",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 15,
+    "termId": 15,
+    "name": "Company Milestones",
+    "slug": "company-milestones",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 16,
+    "termId": 16,
+    "name": "Quality Updates",
+    "slug": "quality-updates",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 30,
+    "termId": 30,
+    "name": "Uncategorized",
+    "slug": "uncategorized-fr",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 34,
+    "termId": 34,
+    "name": "Uncategorized",
+    "slug": "uncategorized-en",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 37,
+    "termId": 37,
+    "name": "Trade Shows",
+    "slug": "trade-shows-en",
+    "parent": 0,
+    "count": 3
+  },
+  {
+    "id": 40,
+    "termId": 40,
+    "name": "Export Moves",
+    "slug": "export-moves-en",
+    "parent": 0,
+    "count": 1
+  },
+  {
+    "id": 61,
+    "termId": 61,
+    "name": "Salons professionnels",
+    "slug": "salons-professionnels",
+    "parent": 0,
+    "count": 2
+  },
+  {
+    "id": 64,
+    "termId": 64,
+    "name": "Export",
+    "slug": "export-fr",
+    "parent": 0,
+    "count": 1
+  },
+  {
+    "id": 72,
+    "termId": 72,
+    "name": "Uncategorized",
+    "slug": "uncategorized-ru",
+    "parent": 0,
+    "count": 0
+  },
+  {
+    "id": 75,
+    "termId": 75,
+    "name": "Ferias comerciales",
+    "slug": "ferias-comerciales",
+    "parent": 0,
+    "count": 2
+  },
+  {
+    "id": 78,
+    "termId": 78,
+    "name": "Exportación",
+    "slug": "exportacion",
+    "parent": 0,
+    "count": 1
+  },
+  {
+    "id": 84,
+    "termId": 84,
+    "name": "Выставки",
+    "slug": "vystavki",
+    "parent": 0,
+    "count": 2
+  },
+  {
+    "id": 87,
+    "termId": 87,
+    "name": "Экспорт",
+    "slug": "eksport",
+    "parent": 0,
+    "count": 1
+  }
+]

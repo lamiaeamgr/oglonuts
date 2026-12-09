@@ -1,0 +1,96 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+html {
+  overflow-y: auto;
+}
+
+body {
+  overflow-y: visible;
+}
+
+#root,
+#mirror-root {
+  display: contents;
+}
+
+.mirror-missing {
+  font-family: "DM Sans", sans-serif;
+  padding: 4rem 1.5rem;
+}
+
+/* Elementor hides nested menus until SmartMenus runs. Restore the desktop dropdown. */
+@media (min-width: 1025px) {
+  .elementor-location-header,
+  .elementor-location-header .e-con,
+  .elementor-location-header .elementor-widget-container,
+  .elementor-nav-menu--main {
+    overflow: visible;
+  }
+
+  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children {
+    position: relative;
+  }
+
+  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:hover > ul.sub-menu,
+  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:focus-within > ul.sub-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 240px;
+    margin: 0;
+    padding: 0.35rem 0;
+    background: #fff;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  }
+}
+
+.elementor-background-slideshow__slide__image {
+  background-position: center;
+  background-size: cover;
+}
+
+.lang-switch {
+  position: fixed;
+  z-index: 100000;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-family: "Lilita One", "DM Sans", sans-serif;
+}
+
+.lang-switch a {
+  min-width: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #161616;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lang-switch a.is-active {
+  background: #ff182a;
+  color: #ffed00;
+}
+
+.elementor-accordion .elementor-tab-content.elementor-active,
+.elementor-toggle .elementor-tab-content.elementor-active {
+  display: block;
+}
