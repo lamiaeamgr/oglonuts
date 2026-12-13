@@ -7,6 +7,13 @@ import { mountPrivateLabelStepper } from "./cms/privateLabelStepper.js";
 
 const SKIP_SRC = /googletagmanager|google-analytics|gtag|google-site-kit|hostinger|googlesitekit|emoji-release|wp-emoji/i;
 
+/** Resolve app-relative assets under Vite `base` (e.g. /oglonuts/ on GitHub Pages). */
+function withBase(path) {
+  if (!path || /^https?:\/\//i.test(path)) return path;
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${String(path).replace(/^\//, "")}`;
+}
+
 function repairVideos(root) {
   root.querySelectorAll("video.elementor-background-video-hosted").forEach((video) => {
     const parent = video.closest("[data-settings*='background_video_link']");
@@ -330,8 +337,11 @@ export default function Mirror() {
   const page = manifest?.find((item) => item.route === route);
 
   useEffect(() => {
-    fetch("/mirror/manifest.json")
-      .then((res) => res.json())
+    fetch(withBase("mirror/manifest.json"))
+      .then((res) => {
+        if (!res.ok) throw new Error(`manifest ${res.status}`);
+        return res.json();
+      })
       .then(setManifest)
       .catch(() => setManifest([]));
   }, []);
@@ -357,7 +367,7 @@ export default function Mirror() {
       return link;
     });
 
-    fetch(current.file)
+    fetch(withBase(current.file))
       .then((res) => res.text())
       .then((text) => {
         if (!cancelled) setHtml(text);
