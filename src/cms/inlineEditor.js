@@ -171,7 +171,7 @@ function collectBackgroundFields(section) {
   return candidates
     .filter((el) => {
       if (seen.has(el)) return false;
-      if (el.closest(".cms-dock, .cms-section-pin, .lang-switch")) return false;
+      if (el.closest(".cms-dock, .cms-section-pin, .lang-switch, .oglo-lang-item")) return false;
       if (el.closest(SKIP_SECTION) && !section.matches(SKIP_SECTION)) return false;
       // Video settings alone are not image fields; a real CSS/settings image remains editable.
       const value = readBackgroundValue(el);
@@ -457,7 +457,7 @@ function collectFields(section) {
   const contentFields = nodes
     .filter((el) => {
       if (seen.has(el)) return false;
-      if (el.closest(".cms-dock, .cms-section-pin, .lang-switch")) return false;
+      if (el.closest(".cms-dock, .cms-section-pin, .lang-switch, .oglo-lang-item")) return false;
       if (el.tagName !== "IMG" && el.closest(SKIP_SECTION) && !section.matches(SKIP_SECTION)) return false;
       if (el.matches(".elementor-heading-title") && el.parentElement?.closest("h1,h2,h3,h4,h5,h6")) return false;
       if (!["image", "button"].includes(fieldType(el)) && !plainText(el)) return false;

@@ -1,56 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { mountDirectContacts } from "./cms/directContacts.js";
 import { mountInlineEditor } from "./cms/inlineEditor.js";
+import { mountLanguageMenus } from "./cms/languageMenu.js";
+import { mountPrivateLabelStepper } from "./cms/privateLabelStepper.js";
 
 const SKIP_SRC = /googletagmanager|google-analytics|gtag|google-site-kit|hostinger|googlesitekit|emoji-release|wp-emoji/i;
-
-const LANGUAGES = [
-  { id: "en", label: "EN" },
-  { id: "fr", label: "FR" },
-  { id: "es", label: "ES" },
-  { id: "ru", label: "RU" },
-];
-
-const PAGE_GROUPS = [
-  ["/", "/fr/accueil", "/es/inicio", "/ru/glavnaya"],
-  ["/brands", "/fr/nos-marques", "/es/nuestras-marcas", "/ru/nashi-brendy"],
-  ["/b2b-services", "/fr/services-b2b", "/es/servicios-b2b", "/ru/b2b-uslugi"],
-  [
-    "/b2b-services/private-label",
-    "/fr/services-b2b/marque-de-distributeur",
-    "/es/servicios-b2b/marca-propia",
-    "/ru/b2b-uslugi/sobstvennaya-torgovaya-marka",
-  ],
-  [
-    "/b2b-services/roasting-as-service",
-    "/fr/services-b2b/torrefaction-a-facon",
-    "/es/servicios-b2b/servicio-de-tostado",
-    "/ru/b2b-uslugi/kontraktnaya-obzharka",
-  ],
-  [
-    "/b2b-services/export-distribution",
-    "/fr/services-b2b/export-et-distribution",
-    "/es/servicios-b2b/exportacion-y-distribucion",
-    "/ru/b2b-uslugi/eksport-i-distribuciya",
-  ],
-  ["/about-us", "/fr/a-propos", "/es/quienes-somos", "/ru/o-kompanii"],
-  ["/news-media", "/fr/actualites", "/es/noticias", "/ru/novosti"],
-  ["/contact-us", "/fr/contactez-nous", "/es/contacto", "/ru/kontakty"],
-];
-
-function currentLanguage(route) {
-  if (route.startsWith("/fr/") || route === "/fr") return "fr";
-  if (route.startsWith("/es/") || route === "/es") return "es";
-  if (route.startsWith("/ru/") || route === "/ru") return "ru";
-  return "en";
-}
-
-function routeForLanguage(route, language) {
-  const index = { en: 0, fr: 1, es: 2, ru: 3 }[language];
-  const group = PAGE_GROUPS.find((item) => item.includes(route));
-  if (group) return group[index];
-  return PAGE_GROUPS.find((item) => item[0] === "/news-media")[index];
-}
 
 function repairVideos(root) {
   root.querySelectorAll("video.elementor-background-video-hosted").forEach((video) => {
@@ -71,6 +26,249 @@ function repairVideos(root) {
     video.setAttribute("playsinline", "");
     if (video.getAttribute("src") !== src) video.src = src;
     video.play().catch(() => {});
+  });
+}
+
+const B2B_MENU_ORDER = [
+  /private-label|marque-de-distributeur|marca-propia|sobstvennaya/i,
+  /roasting|torrefaction|tostado|obzharka/i,
+  /export/i,
+];
+
+function normalizeB2bMenus(root) {
+  root.querySelectorAll(".elementor-nav-menu").forEach((menu) => {
+    [...menu.children].forEach((item) => {
+      const sub = item.querySelector(":scope > ul.sub-menu, :scope > ul");
+      if (!sub) return;
+      const href = item.querySelector(":scope > a")?.getAttribute("href") || "";
+      const label = item.querySelector(":scope > a")?.textContent || "";
+      if (!/b2b|services-b2b/i.test(href + label)) return;
+      const items = [...sub.children];
+      if (items.length < 2) return;
+      items
+        .map((li) => {
+          const link = li.querySelector("a")?.getAttribute("href") || "";
+          const rank = B2B_MENU_ORDER.findIndex((re) => re.test(link));
+          return { li, rank: rank < 0 ? 99 : rank };
+        })
+        .sort((a, b) => a.rank - b.rank)
+        .forEach(({ li }) => sub.appendChild(li));
+    });
+  });
+}
+
+const CTA_BTN =
+  ".elementor-button, .cta-button-primary, .e-button-base, .elementor-social-icon";
+const CTA_CONTENT_BLOCK =
+  ".elementor-widget-text-editor, .elementor-widget-heading, .elementor-widget-image, .elementor-widget-form, .elementor-loop-container, .elementor-widget-loop-grid, .swiper, .elementor-widget-video, .elementor-widget-image-carousel";
+
+function isCtaRow(el) {
+  if (!el) return false;
+  if (
+    el.matches(
+      ".elementor-widget-button, .elementor-widget-social-icons, a.cta-button-primary, a.e-button-base",
+    )
+  ) {
+    return true;
+  }
+  if (!el.matches(".e-con")) return false;
+  if (el.querySelector(CTA_CONTENT_BLOCK)) return false;
+  return !!el.querySelector(CTA_BTN);
+}
+
+function collapseSpacer(spacer) {
+  /* display:none — zero height still consumes parent flex gap */
+  spacer.style.setProperty("display", "none", "important");
+}
+
+function ctaGapTargetPx() {
+  const rootFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  return 1.15 * rootFs;
+}
+
+/** Align dropdown + hero copy with the homepage type system. */
+function normalizeTypography(root) {
+  root
+    .querySelectorAll(
+      ".elementor-nav-menu--main ul.sub-menu a, .elementor-nav-menu--main ul.elementor-nav-menu--dropdown a",
+    )
+    .forEach((link) => {
+      link.style.setProperty("font-family", '"Lilita One", sans-serif', "important");
+      link.style.setProperty("font-size", "1.2rem", "important");
+      link.style.setProperty("font-weight", "400", "important");
+      link.style.setProperty("line-height", "1.15", "important");
+      link.style.setProperty("letter-spacing", "0.01em", "important");
+      link.style.setProperty("color", "#0861c5", "important");
+      link.style.setProperty("padding", "0.8rem 1.25rem", "important");
+    });
+
+  root.querySelectorAll(".right-mail-title").forEach((el) => {
+    el.style.setProperty("font-family", '"Lilita One", sans-serif', "important");
+    el.style.setProperty("font-size", "1.2rem", "important");
+    el.style.setProperty("line-height", "1.15", "important");
+    el.style.setProperty("font-weight", "400", "important");
+  });
+
+  /* Hide redundant subtitles that only repeat the title */
+  root.querySelectorAll(".right-mail-title").forEach((title) => {
+    const sub = title.parentElement?.querySelector(".right-mail-subtitle");
+    if (!sub) return;
+    const norm = (s) =>
+      s
+        .replace(/&amp;/gi, " and ")
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/gi, " ")
+        .trim()
+        .toLowerCase();
+    if (norm(title.textContent) === norm(sub.textContent)) {
+      sub.classList.add("is-duplicate");
+    }
+  });
+
+  root.querySelectorAll(".elementor h1").forEach((h1) => {
+    let node = h1.closest(".elementor-widget, [data-element_type='widget']") || h1.closest(".elementor-element");
+    let found = null;
+    while (node && !found) {
+      let el = node.nextElementSibling;
+      while (el) {
+        if (el.matches?.(".elementor-widget-spacer")) {
+          el = el.nextElementSibling;
+          continue;
+        }
+        const text = el.matches?.(".elementor-widget-text-editor")
+          ? el
+          : el.querySelector?.(":scope > .elementor-widget-text-editor");
+        if (text) {
+          found = text;
+          break;
+        }
+        break;
+      }
+      node = node.parentElement?.closest?.(".elementor-element") || null;
+      if (node && !node.closest?.(".elementor")) break;
+    }
+    found?.querySelectorAll("p").forEach((p) => {
+      p.style.setProperty("font-size", "var(--oglo-p-lg)", "important");
+      p.style.setProperty("line-height", "var(--oglo-lh)", "important");
+      p.style.setProperty("font-family", '"DM Sans", sans-serif', "important");
+    });
+  });
+}
+
+/** Equal height + vertically centered label on yellow / gray CTA pills. */
+function normalizeButtons(root) {
+  /* Snack-move Elementor buttons share Lilita + CTA metrics */
+  root.querySelectorAll(".elementor-element-fd0f878 .elementor-button").forEach((btn) => {
+    btn.style.setProperty("font-family", '"Lilita One", sans-serif', "important");
+    btn.style.setProperty("font-size", "1.15rem", "important");
+    btn.querySelector(".elementor-button-text")?.style.setProperty(
+      "font-family",
+      '"Lilita One", sans-serif',
+      "important",
+    );
+  });
+
+  root.querySelectorAll("a.cta-button-primary, a.cta-button-secondary, a.e-button-base").forEach((btn) => {
+    if (btn.matches(".right-mail-btn")) return;
+    const isSecondary = btn.classList.contains("cta-button-secondary");
+    btn.style.setProperty("display", "inline-flex", "important");
+    btn.style.setProperty("align-items", "center", "important");
+    btn.style.setProperty("justify-content", "center", "important");
+    btn.style.setProperty("height", "3.25rem", "important");
+    btn.style.setProperty("min-height", "3.25rem", "important");
+    btn.style.setProperty("max-height", "3.25rem", "important");
+    /* Optical center for Lilita One (glyphs sit high in the em-box) */
+    btn.style.setProperty("padding-top", "0.7rem", "important");
+    btn.style.setProperty("padding-bottom", "0.45rem", "important");
+    btn.style.setProperty("padding-left", "1.75rem", "important");
+    btn.style.setProperty("padding-right", "1.75rem", "important");
+    btn.style.setProperty("--padding-top", "0.7rem", "important");
+    btn.style.setProperty("--padding-bottom", "0.45rem", "important");
+    btn.style.setProperty("line-height", "1", "important");
+    btn.style.setProperty("white-space", "nowrap", "important");
+    btn.style.setProperty("font-size", "1.15rem", "important");
+    btn.style.setProperty("font-family", '"Lilita One", sans-serif', "important");
+    btn.style.setProperty("box-sizing", "border-box", "important");
+    btn.style.setProperty("text-align", "center", "important");
+    /* 3D ledge inside the box so yellow/gray share the same outer height */
+    btn.style.setProperty("box-shadow", "none", "important");
+    btn.style.setProperty("border-style", "solid", "important");
+    btn.style.setProperty("border-width", "1px 1px 5px 1px", "important");
+    btn.style.setProperty(
+      "border-color",
+      isSecondary ? "#aeaeae" : "#ca9700",
+      "important",
+    );
+  });
+
+  /* Catalogue / hero CTA rows: lock siblings to the same cross-axis size */
+  root
+    .querySelectorAll(
+      ".elementor-element-d0ff39f, .elementor-element-e5b09d3, .elementor-element-f06715b",
+    )
+    .forEach((row) => {
+      const buttons = [
+        ...row.querySelectorAll(
+          ":scope > a.cta-button-primary, :scope > a.cta-button-secondary, :scope a.cta-button-primary, :scope a.cta-button-secondary",
+        ),
+      ];
+      if (buttons.length < 2) return;
+      row.style.setProperty("align-items", "center", "important");
+      buttons.forEach((btn) => {
+        btn.style.setProperty("height", "3.25rem", "important");
+        btn.style.setProperty("min-height", "3.25rem", "important");
+        btn.style.setProperty("max-height", "3.25rem", "important");
+      });
+    });
+}
+
+/** Unify paragraph → CTA visual gap (~1.15rem) across Elementor layouts. */
+function normalizeCtaGaps(root) {
+  const targetPx = ctaGapTargetPx();
+
+  root.querySelectorAll(".elementor-widget-text-editor").forEach((te) => {
+    let el = te.nextElementSibling;
+    const spacers = [];
+    while (el?.matches?.(".elementor-widget-spacer")) {
+      spacers.push(el);
+      el = el.nextElementSibling;
+    }
+    if (!isCtaRow(el)) return;
+
+    spacers.forEach(collapseSpacer);
+
+    te.style.setProperty("padding-bottom", "0px", "important");
+    te.style.setProperty("--padding-bottom", "0px", "important");
+    te.style.setProperty("margin-bottom", "0px", "important");
+
+    const isButtonLink = el.matches?.("a.cta-button-primary, a.cta-button-secondary, a.e-button-base");
+    if (!isButtonLink) {
+      /* Only strip outer padding on wrappers — never on the button face */
+      el.style.setProperty("padding-top", "0px", "important");
+      el.style.setProperty("--padding-top", "0px", "important");
+      el.style.setProperty("align-items", "flex-start", "important");
+      el.style.setProperty("min-height", "0px", "important");
+
+      el.querySelectorAll(":scope > .elementor-element").forEach((child, index) => {
+        if (index > 0) return;
+        child.style.setProperty("padding-top", "0px", "important");
+        child.style.setProperty("--padding-top", "0px", "important");
+        child.style.setProperty("margin-top", "0px", "important");
+      });
+    }
+
+    const p = te.querySelector("p") || te;
+    const btn = el.querySelector(CTA_BTN) || el;
+
+    /* Force layout after stripping pad/spacers before measuring */
+    void el.offsetHeight;
+
+    const gap = btn.getBoundingClientRect().top - p.getBoundingClientRect().bottom;
+    const delta = targetPx - gap;
+    if (Math.abs(delta) <= 1.5) return;
+    const cur = parseFloat(getComputedStyle(el).marginTop) || 0;
+    /* Negative margin pulls CTAs up when parent flex-gap alone is too large */
+    el.style.setProperty("margin-top", `${cur + delta}px`, "important");
   });
 }
 
@@ -126,6 +324,8 @@ export default function Mirror() {
   const navigate = useNavigate();
   const [manifest, setManifest] = useState(null);
   const [html, setHtml] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loaderLeaving, setLoaderLeaving] = useState(false);
   const route = normalize(location.pathname);
   const page = manifest?.find((item) => item.route === route);
 
@@ -141,6 +341,9 @@ export default function Mirror() {
     const current = manifest.find((item) => item.route === route) || manifest[0];
     if (!current) return;
     let cancelled = false;
+    setLoading(true);
+    setLoaderLeaving(false);
+    setHtml("");
     document.body.className = current.bodyClass || "";
     document.title = current.title || "Oglo Nuts®";
 
@@ -170,10 +373,32 @@ export default function Mirror() {
     const root = document.getElementById("mirror-root");
     if (!root || !html) return;
     repairVideos(root);
+    normalizeB2bMenus(root);
+    normalizeTypography(root);
+    normalizeButtons(root);
+    normalizeCtaGaps(root);
     const timers = mountSlideshows(root);
     const scripts = [...root.querySelectorAll("script")];
     let stopped = false;
     let unmountCms = () => {};
+    let unmountPls = () => {};
+    let unmountLang = () => {};
+    let unmountOdc = () => {};
+    let hideLoaderTimer = 0;
+    const gapRetry = setTimeout(() => {
+      if (!stopped) {
+        normalizeButtons(root);
+        normalizeCtaGaps(root);
+      }
+    }, 450);
+
+    function revealPage() {
+      if (stopped) return;
+      setLoaderLeaving(true);
+      hideLoaderTimer = window.setTimeout(() => {
+        if (!stopped) setLoading(false);
+      }, 280);
+    }
 
     async function run() {
       for (const old of scripts) {
@@ -201,16 +426,31 @@ export default function Mirror() {
         });
       }
       document.dispatchEvent(new Event("DOMContentLoaded"));
-      if (!stopped) unmountCms = await mountInlineEditor(root);
+      if (!stopped) {
+        normalizeB2bMenus(root);
+        normalizeTypography(root);
+        normalizeButtons(root);
+        normalizeCtaGaps(root);
+        unmountLang = mountLanguageMenus(root, route) || (() => {});
+        unmountPls = mountPrivateLabelStepper(root) || (() => {});
+        unmountOdc = mountDirectContacts(root) || (() => {});
+        unmountCms = await mountInlineEditor(root);
+        requestAnimationFrame(revealPage);
+      }
     }
 
     run();
     return () => {
       stopped = true;
+      clearTimeout(gapRetry);
+      clearTimeout(hideLoaderTimer);
       timers.forEach((timer) => clearInterval(timer));
+      unmountLang();
+      unmountPls();
+      unmountOdc();
       unmountCms();
     };
-  }, [html]);
+  }, [html, route]);
 
   function onClick(event) {
     const tab = event.target.closest?.(".elementor-tab-title");
@@ -256,32 +496,33 @@ export default function Mirror() {
     );
   }
 
-  const language = currentLanguage(route);
-  const cmsMode = new URLSearchParams(location.search).get("cms") === "1";
+  if (!manifest) {
+    return (
+      <div className="oglo-loader" aria-busy="true" role="status">
+        <div className="oglo-loader__mark">
+          Oglo<span>Nuts</span>®
+        </div>
+        <div className="oglo-loader__bar" aria-hidden="true" />
+      </div>
+    );
+  }
 
   return (
     <>
-      <div id="mirror-root" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
-      {!cmsMode && (
-        <nav className="lang-switch" aria-label="Language">
-          {LANGUAGES.map((item) => (
-            <a
-              key={item.id}
-              href={routeForLanguage(route, item.id)}
-              className={item.id === language ? "is-active" : undefined}
-              hrefLang={item.id}
-              aria-current={item.id === language ? "true" : undefined}
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                navigate(routeForLanguage(route, item.id));
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+      {loading && (
+        <div
+          className={`oglo-loader${loaderLeaving ? " is-leaving" : ""}`}
+          aria-busy="true"
+          aria-live="polite"
+          role="status"
+        >
+          <div className="oglo-loader__mark">
+            Oglo<span>Nuts</span>®
+          </div>
+          <div className="oglo-loader__bar" aria-hidden="true" />
+        </div>
       )}
+      <div id="mirror-root" onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
     </>
   );
 }

@@ -29,7 +29,7 @@ body {
   .elementor-location-header .e-con,
   .elementor-location-header .elementor-widget-container,
   .elementor-nav-menu--main {
-    overflow: visible;
+    overflow: visible !important;
   }
 
   .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children {
@@ -37,18 +37,53 @@ body {
   }
 
   .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:hover > ul.sub-menu,
-  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:focus-within > ul.sub-menu {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 1000;
-    min-width: 240px;
-    margin: 0;
-    padding: 0.35rem 0;
-    background: #fff;
-    border-radius: 0 0 5px 5px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:focus-within > ul.sub-menu,
+  .elementor-nav-menu--main .elementor-nav-menu > li.menu-item-has-children:hover > ul.elementor-nav-menu--dropdown,
+  .elementor-nav-menu--main
+    .elementor-nav-menu
+    > li.menu-item-has-children:focus-within
+    > ul.elementor-nav-menu--dropdown {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    z-index: 1000 !important;
+    width: max-content !important;
+    min-width: 260px !important;
+    margin: 0 !important;
+    padding: 0.45rem 0 !important;
+    background: #fff !important;
+    border-radius: 0 0 5px 5px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+  }
+
+  /* Match homepage B2B dropdown type on every page (About was falling back to system 13px) */
+  .elementor
+    .elementor-nav-menu--main
+    .elementor-nav-menu
+    > li.menu-item-has-children
+    > ul.sub-menu
+    a,
+  .elementor
+    .elementor-nav-menu--main
+    .elementor-nav-menu
+    > li.menu-item-has-children
+    > ul.elementor-nav-menu--dropdown
+    a,
+  .elementor .elementor-nav-menu--dropdown.sub-menu .elementor-item,
+  .elementor .elementor-nav-menu--main .sub-menu .elementor-item,
+  .elementor .elementor-nav-menu--main ul.sub-menu a.elementor-sub-item,
+  .elementor .elementor-nav-menu--main ul.sub-menu a {
+    font-family: var(--oglo-font-display) !important;
+    font-size: 1.2rem !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.01em !important;
+    color: #0861c5 !important;
+    padding: 0.8rem 1.25rem !important;
+    white-space: nowrap !important;
   }
 }
 
@@ -57,40 +92,2141 @@ body {
   background-size: cover;
 }
 
-.lang-switch {
-  position: fixed;
-  z-index: 100000;
-  right: 16px;
-  bottom: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 4px;
-  background: #fff;
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  font-family: "Lilita One", "DM Sans", sans-serif;
+/* Language dropdown — injected into Elementor nav menus */
+.oglo-lang-item .oglo-lang-trigger {
+  letter-spacing: 0.04em !important;
 }
 
-.lang-switch a {
-  min-width: 36px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  color: #161616;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  text-align: center;
-  text-decoration: none;
+.oglo-lang-sub .oglo-lang-code {
+  display: inline-block;
+  min-width: 1.75rem;
+  margin-right: 0.55rem;
+  font-weight: 400;
 }
 
-.lang-switch a.is-active {
-  background: #ff182a;
-  color: #ffed00;
+.oglo-lang-sub .oglo-lang-name {
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.92em !important;
+  font-weight: 500 !important;
+  opacity: 0.88;
+}
+
+.oglo-lang-sub a.is-active,
+.oglo-lang-sub .current-menu-item > a {
+  color: #ff182a !important;
+}
+
+@media (min-width: 1025px) {
+  .elementor-nav-menu--main
+    .elementor-nav-menu
+    > li.oglo-lang-item
+    > ul.oglo-lang-sub {
+    min-width: 180px !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+
+  .elementor-nav-menu--main
+    .elementor-nav-menu
+    > li.oglo-lang-item.is-open
+    > ul.oglo-lang-sub {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 100% !important;
+    z-index: 1000 !important;
+    width: max-content !important;
+    margin: 0 !important;
+    padding: 0.45rem 0 !important;
+    background: #fff !important;
+    border-radius: 0 0 5px 5px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+  }
+}
+
+/* Off-canvas / vertical / burger menus: click-to-open */
+.elementor-nav-menu--layout-vertical .oglo-lang-item > .oglo-lang-sub,
+.e-off-canvas .oglo-lang-item > .oglo-lang-sub,
+.elementor-nav-menu--dropdown.elementor-nav-menu__container
+  .oglo-lang-item
+  > .oglo-lang-sub {
+  display: none !important;
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0.15rem 0 0.35rem 0.85rem !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.elementor-nav-menu--layout-vertical .oglo-lang-item.is-open > .oglo-lang-sub,
+.e-off-canvas .oglo-lang-item.is-open > .oglo-lang-sub,
+.elementor-nav-menu--dropdown.elementor-nav-menu__container
+  .oglo-lang-item.is-open
+  > .oglo-lang-sub {
+  display: block !important;
+}
+
+.elementor-nav-menu--layout-vertical .oglo-lang-item.is-open > .oglo-lang-trigger .sub-arrow,
+.e-off-canvas .oglo-lang-item.is-open > .oglo-lang-trigger .sub-arrow {
+  transform: rotate(180deg);
+}
+
+.elementor-nav-menu--layout-vertical .oglo-lang-trigger .sub-arrow,
+.e-off-canvas .oglo-lang-trigger .sub-arrow {
+  display: inline-flex;
+  transition: transform 0.18s ease;
+}
+
+.e-off-canvas .oglo-lang-sub a,
+.e-off-canvas .oglo-lang-sub .oglo-lang-name {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.e-off-canvas .oglo-lang-sub a.is-active,
+.e-off-canvas .oglo-lang-sub .current-menu-item > a,
+.e-off-canvas .oglo-lang-sub a.is-active .oglo-lang-code {
+  color: #ffed00 !important;
 }
 
 .elementor-accordion .elementor-tab-content.elementor-active,
 .elementor-toggle .elementor-tab-content.elementor-active {
   display: block;
+}
+
+/* =========================================================
+   Typography & spacing remediation
+   Keeps Elementor design tokens, fixes inconsistent sizes,
+   overweight body copy, and loose hero / section rhythm.
+   ========================================================= */
+
+:root {
+  --oglo-font-display: "Lilita One", sans-serif;
+  --oglo-font-body: "DM Sans", sans-serif;
+  --oglo-h1: clamp(2.1rem, 1.35rem + 2.1vw, 2.986rem);
+  --oglo-h2: clamp(1.85rem, 1.25rem + 1.55vw, 2.488rem);
+  --oglo-h3-panel: clamp(1.6rem, 1.15rem + 1.2vw, 2.074rem);
+  --oglo-card-title: clamp(1.28rem, 1.1rem + 0.55vw, 1.5rem);
+  --oglo-lead: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  --oglo-form-title: clamp(1.55rem, 1.15rem + 1.1vw, 2.074rem);
+  /* Paragraph tiers (approx. former large / medium / small) */
+  --oglo-p-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.2rem);
+  --oglo-p-md: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --oglo-p-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+  --oglo-lh: 1.45;
+  --oglo-btn-h: 3.25rem;
+  --oglo-stack-gap: 0.55rem;
+  --oglo-cta-gap: 1.15rem;
+}
+
+/* ---------------------------------------------------------
+   Font family — Lilita for display, DM Sans for body
+   --------------------------------------------------------- */
+
+.elementor h1.elementor-heading-title,
+.elementor h2.elementor-heading-title,
+.elementor h3.elementor-heading-title,
+.elementor .elementor-nav-menu--main a,
+.elementor a.cta-button-primary,
+.elementor a.cta-button-secondary,
+.elementor a.e-button-base,
+.elementor .elementor-button {
+  font-family: var(--oglo-font-display) !important;
+}
+
+.elementor,
+.elementor .elementor-widget-text-editor,
+.elementor .elementor-widget-text-editor p,
+.elementor .e-paragraph-base:not(.right-mail-title),
+.elementor .right-mail-subtitle,
+.elementor .elementor-icon-list-text,
+.elementor .elementor-field-label,
+.elementor .elementor-field,
+.elementor input,
+.elementor textarea,
+.elementor select {
+  font-family: var(--oglo-font-body);
+}
+
+.elementor .elementor-widget-text-editor,
+.elementor .elementor-widget-text-editor p,
+.elementor .e-paragraph-base:not(.right-mail-title),
+.elementor .right-mail-subtitle,
+.elementor .elementor-icon-list-text {
+  font-family: var(--oglo-font-body) !important;
+}
+
+/* Capability / brand panel titles on imagery — were DM Sans */
+.elementor-element-0b5db15 .elementor-heading-title,
+.elementor-element-aa0b33a .elementor-heading-title,
+.elementor-element-d067472 .elementor-heading-title {
+  font-family: var(--oglo-font-display) !important;
+}
+
+/* Contact “Use the right email” — category labels (full redesign below) */
+.elementor .right-mail-title,
+.elementor span.right-mail-title.e-paragraph-base {
+  font-family: var(--oglo-font-display) !important;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.01em !important;
+  color: #ff182a !important;
+}
+
+.elementor .right-mail-subtitle {
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+  color: rgba(29, 29, 29, 0.72) !important;
+}
+
+.elementor .right-mail-subtitle.is-duplicate {
+  display: none !important;
+}
+
+/* Plain mailto text links stay body; CTA / Elementor buttons keep Lilita */
+.elementor a[href^="mailto:"].e-paragraph-base:not(.elementor-button):not(.cta-button-primary):not(.e-button-base),
+.elementor .e-con a[href^="mailto:"].e-paragraph-base {
+  font-family: var(--oglo-font-body) !important;
+}
+
+.elementor a.cta-button-primary[href^="mailto:"],
+.elementor a.cta-button-secondary[href^="mailto:"],
+.elementor a.elementor-button[href^="mailto:"],
+.elementor .elementor-button[href^="mailto:"],
+.elementor .elementor-button[href^="mailto:"] .elementor-button-text,
+.elementor-element-c1a75e3 .elementor-button,
+.elementor-element-c1a75e3 .elementor-button-text,
+.elementor-element-8e03d77 .elementor-button,
+.elementor-element-8e03d77 .elementor-button-text {
+  font-family: var(--oglo-font-display) !important;
+}
+
+/* Snack-move Elementor buttons → match site CTA treatment */
+.elementor-element-fd0f878 .elementor-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--oglo-btn-h) !important;
+  min-height: var(--oglo-btn-h) !important;
+  padding: 0.7rem 1.75rem 0.45rem !important;
+  box-sizing: border-box !important;
+  border-radius: 5px !important;
+  font-family: var(--oglo-font-display) !important;
+  font-size: 1.15rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  border-style: solid !important;
+  border-width: 1px 1px 5px 1px !important;
+  box-shadow: none !important;
+}
+
+.elementor-element-c1a75e3 .elementor-button {
+  background-color: #ffed00 !important;
+  color: #1d1d1d !important;
+  border-color: #ca9700 !important;
+}
+
+.elementor-element-8e03d77 .elementor-button {
+  background-color: #f1f1f1 !important;
+  color: #1d1d1d !important;
+  border-color: #aeaeae !important;
+}
+
+/*
+  Primary CTA height + vertical text centering.
+  Fixed height + in-box 3D ledge (border-bottom) so yellow/gray pairs match
+  optically — external gold box-shadow was blending into the yellow face
+  and making primary look taller than secondary.
+*/
+.elementor a.cta-button-primary,
+.elementor a.cta-button-secondary,
+.elementor a.e-button-base,
+.elementor a.cta-button-primary.e-button-base,
+.elementor a.e-button-base.cta-button-secondary,
+.elementor a.cta-button-primary.e-default-a,
+.elementor a.e-button-base.e-default-a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--oglo-btn-h) !important;
+  min-height: var(--oglo-btn-h) !important;
+  max-height: var(--oglo-btn-h) !important;
+  /* Lilita sits optically high — slightly more top pad so the glyph looks centered */
+  padding: 0.7rem 1.75rem 0.45rem !important;
+  padding-top: 0.7rem !important;
+  padding-bottom: 0.45rem !important;
+  --padding-top: 0.7rem !important;
+  --padding-bottom: 0.45rem !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  font-family: var(--oglo-font-display) !important;
+  font-size: 1.15rem !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  border-style: solid !important;
+  border-width: 1px 1px 5px 1px !important;
+}
+
+.elementor a.cta-button-primary:not(.cta-button-secondary) {
+  border-color: #ca9700 !important;
+}
+
+.elementor a.cta-button-secondary,
+.elementor a.cta-button-primary.cta-button-secondary {
+  border-color: #aeaeae !important;
+}
+
+/* Keep paired CTAs on one baseline */
+.elementor-element-d0ff39f,
+.elementor-element-e5b09d3,
+.elementor-element-f06715b .e-con:has(> a.cta-button-primary) {
+  align-items: center !important;
+}
+
+.elementor-kit-6 {
+  --e-global-typography-text-font-weight: 400;
+  --e-global-typography-accent-font-weight: 600;
+  --e-global-typography-c998234-font-size: 1.2rem;
+  --e-global-typography-c998234-font-weight: 600;
+  --e-global-typography-c998234-line-height: 1.35;
+  --e-global-typography-7430ae5-font-weight: 500;
+  --e-global-typography-220bbc4-font-weight: 400;
+}
+
+/* Soften display heading weight without forcing every page size */
+.elementor h1.elementor-heading-title,
+.elementor h2.elementor-heading-title {
+  font-weight: 400 !important;
+}
+
+/*
+  Home section titles were mixed: Morocco used secondary (~2.49rem),
+  Brands / Capabilities / Events / CTA used hardcoded 3em.
+  Align them on the secondary brand scale.
+*/
+.elementor-element-a13e8cb .elementor-heading-title,
+.elementor-element-530944c .elementor-heading-title,
+.elementor-element-e89904e .elementor-heading-title,
+.elementor-element-025f039 .elementor-heading-title,
+.elementor-element-1aa3925 .elementor-heading-title,
+.elementor-element-51b0683 .elementor-heading-title {
+  font-size: var(--oglo-h2) !important;
+  line-height: 1.08 !important;
+  font-weight: 400 !important;
+}
+
+/* Capability / brand panel titles — sit under section H2s */
+.elementor-element-0b5db15 .elementor-heading-title,
+.elementor-element-aa0b33a .elementor-heading-title,
+.elementor-element-d067472 .elementor-heading-title {
+  font-size: var(--oglo-h3-panel) !important;
+  line-height: 1.05 !important;
+  font-weight: 400 !important;
+}
+
+/* News eyebrow badge — keep compact */
+.elementor-element-ffdecfc h2.elementor-heading-title {
+  font-size: 1.05rem !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+}
+
+/* News / actualités card titles (were 1.7rem / ~27px) */
+.elementor-653 .elementor-element-c46157c .elementor-heading-title,
+.elementor-loop-container h3.elementor-heading-title,
+.elementor-posts-container .elementor-heading-title,
+.elementor-widget-theme-post-title .elementor-heading-title,
+.elementor-post__title,
+.elementor-post__title a {
+  font-size: var(--oglo-card-title) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Body copy: drop default semi-bold / bold paragraphs */
+.elementor-widget-text-editor,
+.elementor-widget-text-editor p,
+.elementor-widget-theme-post-excerpt,
+.elementor-widget-theme-post-excerpt p,
+.elementor-widget-text-editor .elementor-widget-container {
+  font-weight: 400 !important;
+}
+
+/*
+  Paragraph tiers
+  - md: default body + every paragraph under a title
+  - lg: hero / H1 leads
+  - sm: fine print / footer notes
+*/
+.elementor-widget-text-editor p,
+.elementor-widget-theme-post-excerpt p {
+  margin-top: 0 !important;
+  margin-bottom: 0.85em !important;
+  font-family: var(--oglo-font-body) !important;
+  font-size: var(--oglo-p-md) !important;
+  line-height: var(--oglo-lh) !important;
+  font-weight: 400 !important;
+}
+
+.elementor .elementor-widget-heading + .elementor-widget-text-editor p,
+.elementor .elementor-widget-heading + .elementor-widget-theme-post-excerpt p,
+.elementor
+  .elementor-widget-heading
+  + .elementor-widget-spacer
+  + .elementor-widget-text-editor
+  p {
+  font-size: var(--oglo-p-md) !important;
+  line-height: var(--oglo-lh) !important;
+}
+
+.elementor .elementor-widget-heading:has(h1) + .elementor-widget-text-editor p,
+.elementor
+  .elementor-widget-heading:has(h1)
+  + .elementor-widget-spacer
+  + .elementor-widget-text-editor
+  p,
+.elementor-element-7c8b44a p {
+  font-size: var(--oglo-p-lg) !important;
+  line-height: var(--oglo-lh) !important;
+}
+
+.elementor-location-footer .elementor-widget-text-editor p,
+.elementor-location-footer .e-paragraph-base {
+  font-size: var(--oglo-p-sm) !important;
+  line-height: 1.4 !important;
+  font-family: var(--oglo-font-body) !important;
+}
+
+.elementor-widget-text-editor p:last-child {
+  margin-bottom: 0.65rem !important;
+}
+
+/* When copy is followed by CTAs, don't double-count paragraph margin */
+.elementor-widget-text-editor:has(
+    + .elementor-widget-button,
+    + .elementor-widget-social-icons,
+    + .elementor-widget-form,
+    + .e-con,
+    + a.cta-button-primary,
+    + a.e-button-base
+  ),
+.elementor-widget-text-editor:has(
+    + .elementor-widget-button,
+    + .elementor-widget-social-icons,
+    + .elementor-widget-form,
+    + .e-con,
+    + a.cta-button-primary,
+    + a.e-button-base
+  )
+  p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Keep intentional emphasis inside copy */
+.elementor-widget-text-editor strong,
+.elementor-widget-text-editor b {
+  font-weight: 700;
+}
+
+/* Hero lead paragraph — was 700 / oversized */
+.elementor-element-7c8b44a,
+.elementor-element-7c8b44a .elementor-widget-container,
+.elementor-element-7c8b44a p {
+  font-size: var(--oglo-p-lg) !important;
+  font-weight: 400 !important;
+  line-height: var(--oglo-lh) !important;
+}
+
+.elementor-element-7c8b44a p {
+  margin-bottom: 0 !important;
+}
+
+/* Hero rhythm: title → lead → CTAs */
+.elementor-element-b804583 {
+  --spacer-size: 0.75rem !important;
+}
+
+.elementor-element-41a6ef0 {
+  --spacer-size: clamp(0.9rem, 0.7rem + 0.6vw, 1.2rem) !important;
+}
+
+/* Section intros under H2s */
+.elementor-element-6d0828e,
+.elementor-element-2e34177,
+.elementor-element-d56154f,
+.elementor-element-40cc82f,
+.elementor-element-c2f001a,
+.elementor-element-b698697 {
+  font-weight: 400 !important;
+}
+
+.elementor-element-2e34177 {
+  margin-top: 0.35rem !important;
+}
+
+/* Title → paragraph stacking */
+.elementor .elementor-widget-heading + .elementor-widget-text-editor,
+.elementor .elementor-widget-heading + .elementor-widget-theme-post-excerpt {
+  margin-top: var(--oglo-stack-gap) !important;
+}
+
+/* Eyebrow / tag above section titles */
+.elementor .elementor-widget-heading + .elementor-widget-heading {
+  margin-top: var(--oglo-stack-gap) !important;
+}
+
+/*
+  Paragraph → buttons was inconsistent (hero ~50px, inquiry ~10px)
+  because Elementor mixes parent flex-gap + one-off margins, and CTAs
+  are sometimes widgets, sometimes nested containers / atomic links.
+*/
+.elementor .e-con:has(> .elementor-widget-text-editor):has(
+    > .elementor-widget-button,
+    > .elementor-widget-social-icons,
+    > .e-con .elementor-button,
+    > .e-con .cta-button-primary,
+    > .e-con .e-button-base,
+    > a.cta-button-primary,
+    > a.e-button-base
+  ),
+.elementor .e-con-inner:has(> .elementor-widget-text-editor):has(
+    > .elementor-widget-button,
+    > .e-con .cta-button-primary,
+    > .e-con .e-button-base,
+    > .e-con .elementor-button,
+    > a.cta-button-primary,
+    > a.e-button-base
+  ) {
+  --gap: var(--oglo-stack-gap) !important;
+  --row-gap: var(--oglo-stack-gap) !important;
+  gap: var(--oglo-stack-gap) !important;
+  row-gap: var(--oglo-stack-gap) !important;
+}
+
+/* Drop leftover padding under copy when a CTA follows (brands cards had 20px) */
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-button),
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-form),
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-social-icons),
+.elementor .elementor-widget-text-editor:has(+ a.cta-button-primary),
+.elementor .elementor-widget-text-editor:has(+ a.e-button-base),
+.elementor
+  .elementor-widget-text-editor:has(
+    + .e-con:has(.elementor-button, .cta-button-primary, .e-button-base)
+  ),
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-spacer + .elementor-widget-button),
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-spacer + a.cta-button-primary),
+.elementor .elementor-widget-text-editor:has(+ .elementor-widget-spacer + a.e-button-base),
+.elementor
+  .elementor-widget-text-editor:has(
+    + .elementor-widget-spacer
+      + .e-con:has(.elementor-button, .cta-button-primary, .e-button-base)
+  ) {
+  --padding-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Remove spacers between copy and CTAs (height:0 still eats flex gap) */
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer:has(+ .elementor-widget-button),
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer:has(+ a.cta-button-primary),
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer:has(+ a.e-button-base),
+.elementor
+  .elementor-widget-text-editor
+  + .elementor-widget-spacer:has(+ .e-con:has(.elementor-button, .cta-button-primary, .e-button-base)) {
+  display: none !important;
+}
+
+/* CTA rows / widgets that FOLLOW copy — spacing only (do not touch button face padding) */
+.elementor .elementor-widget-text-editor + .elementor-widget-button,
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer + .elementor-widget-button,
+.elementor .elementor-widget-text-editor + .elementor-widget-form,
+.elementor .elementor-widget-text-editor + .elementor-widget-social-icons,
+.elementor .elementor-widget-text-editor + .e-con:has(.elementor-button, .cta-button-primary, .e-button-base),
+.elementor
+  .elementor-widget-text-editor
+  + .elementor-widget-spacer
+  + .e-con:has(.elementor-button, .cta-button-primary, .e-button-base),
+.elementor .elementor-widget-heading + .elementor-widget-button {
+  margin-top: calc(var(--oglo-cta-gap) - var(--oglo-stack-gap)) !important;
+  /* Kill Elementor padding-top on CTA rows (Contact inquiry had 50px) */
+  --padding-top: 0 !important;
+  padding-top: 0 !important;
+  /* Avoid align-items:center inventing vertical space above shorter buttons */
+  align-items: flex-start !important;
+  --row-gap: 0px !important;
+  row-gap: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Direct CTA links after copy — margin only; keep equal button padding / vertical center */
+.elementor .elementor-widget-text-editor + a.cta-button-primary,
+.elementor .elementor-widget-text-editor + a.e-button-base,
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer + a.cta-button-primary,
+.elementor .elementor-widget-text-editor + .elementor-widget-spacer + a.e-button-base,
+.elementor .elementor-widget-heading + a.cta-button-primary,
+.elementor .elementor-widget-heading + a.e-button-base {
+  margin-top: calc(var(--oglo-cta-gap) - var(--oglo-stack-gap)) !important;
+}
+
+/* Strip padding/margin on the first control inside a CTA row */
+.elementor .elementor-widget-text-editor + .e-con > .elementor-widget-button:first-child,
+.elementor .elementor-widget-text-editor + .e-con > .elementor-element:first-child,
+.elementor
+  .elementor-widget-text-editor
+  + .elementor-widget-spacer
+  + .e-con
+  > .elementor-widget-button:first-child,
+.elementor
+  .elementor-widget-text-editor
+  + .elementor-widget-spacer
+  + .e-con
+  > .elementor-element:first-child,
+.elementor .elementor-widget-heading + .e-con > .elementor-widget-button:first-child,
+.elementor .elementor-widget-heading + .e-con > .elementor-element:first-child {
+  --padding-top: 0 !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Morocco / news column stacks */
+.elementor .e-f5f29fa-7ed25ec,
+.elementor .e-adfb62b-dbb0ef0 {
+  row-gap: 1rem !important;
+}
+
+/* ---------------------------------------------------------
+   Form / CTA blocks — title, description, tags rhythm
+   --------------------------------------------------------- */
+
+.elementor-element-c2fc875,
+.elementor-element-65d80c4 {
+  --gap: 1rem !important;
+  --row-gap: 1rem !important;
+}
+
+.elementor-element-71b52f4 .elementor-heading-title,
+.elementor-element-7ec8b1a .elementor-heading-title,
+.elementor-element-ff6c24b .elementor-heading-title {
+  font-size: 0.95rem !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.elementor-element-71b52f4,
+.elementor-element-7ec8b1a {
+  margin-bottom: 0.15rem !important;
+}
+
+.elementor-element-2d6a637 .elementor-heading-title,
+.elementor-element-6b74a856 .elementor-heading-title,
+.elementor-element-5ca08401 .elementor-heading-title {
+  font-size: var(--oglo-h2) !important;
+  line-height: 1.08 !important;
+  font-weight: 400 !important;
+}
+
+.elementor-element-70ba138 {
+  margin-top: 0.65rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+/* Inner form card titles (were ~24px / too small) */
+.elementor-element-663aed9 .elementor-heading-title,
+.elementor-element-17c8105 .elementor-heading-title,
+.elementor-element-50a3aa2 .elementor-heading-title,
+.elementor-element-1283082 .elementor-heading-title,
+.elementor-element-a89afd4 .elementor-heading-title {
+  font-size: var(--oglo-form-title) !important;
+  line-height: 1.15 !important;
+  font-weight: 400 !important;
+}
+
+.elementor-element-bb11846,
+.elementor-element-4dac693 {
+  --gap: 0.85rem !important;
+  --row-gap: 0.85rem !important;
+}
+
+.elementor-element-de9ed39,
+.elementor-element-de9ed39 p,
+.elementor-element-de9ed39 .plb-sub {
+  margin-bottom: 0.75rem !important;
+}
+
+/* Brief builder tags / choice chips spacing */
+.plb-builder {
+  margin-top: 0.75rem !important;
+}
+
+.plb-panel {
+  padding: 1.5rem !important;
+}
+
+.plb-sub {
+  margin: 0.35rem 0 1.1rem !important;
+}
+
+.plb-group {
+  margin-top: 1.15rem !important;
+}
+
+.plb-label {
+  margin-bottom: 0.65rem !important;
+}
+
+.plb-grid {
+  gap: 0.65rem !important;
+}
+
+/* ---------------------------------------------------------
+   Roasting — align What We Can Roast with banner side inset
+   --------------------------------------------------------- */
+
+.elementor-element-63170c0a {
+  --padding-left: 32px !important;
+  --padding-right: 32px !important;
+}
+
+.elementor-element-63170c0a.e-con-boxed > .e-con-inner {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 767px) {
+  .elementor-element-63170c0a {
+    --padding-left: 14px !important;
+    --padding-right: 14px !important;
+  }
+}
+
+/* Soften oversized section padding on desktop */
+@media (min-width: 1025px) {
+  .elementor-element-f9a94be,
+  .elementor-element-252f1b1 {
+    --padding-top: 4.25rem !important;
+    --padding-bottom: 4.25rem !important;
+  }
+
+  .elementor-element-54bff5f {
+    --padding-bottom: 7.5rem !important;
+  }
+
+  .elementor-element-c2fc875 {
+    --padding-top: 4.5rem !important;
+    --padding-bottom: 4.5rem !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   News cards — larger titles + CTA pinned bottom-right
+   --------------------------------------------------------- */
+
+.elementor-loop-container .e-loop-item,
+.elementor-grid .e-loop-item {
+  display: flex !important;
+  height: 100%;
+  align-items: stretch;
+}
+
+.elementor-653 .elementor-element-bacd04a,
+.e-loop-item .elementor-element-bacd04a {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto;
+  height: 100% !important;
+  min-height: 100%;
+  --gap: 12px 12px !important;
+  --row-gap: 12px !important;
+}
+
+.elementor-653 .elementor-element-c46157c,
+.e-loop-item .elementor-element-c46157c {
+  flex: 0 0 auto;
+}
+
+.elementor-653 .elementor-element-b22740e,
+.e-loop-item .elementor-element-b22740e {
+  flex: 1 1 auto;
+}
+
+.elementor-653 .elementor-element-8170c44,
+.e-loop-item .elementor-element-8170c44 {
+  margin-top: auto !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  align-self: flex-end !important;
+  width: auto !important;
+  text-align: right !important;
+}
+
+.elementor-653 .elementor-element-8170c44 .elementor-button,
+.e-loop-item .elementor-element-8170c44 .elementor-button {
+  background-color: #ffed00 !important;
+  color: #1d1d1d !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: "Lilita One", sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  padding: 12px 18px !important;
+  box-shadow: 0 4px 0 #ca9700 !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.elementor-653 .elementor-element-8170c44 .elementor-button:hover,
+.e-loop-item .elementor-element-8170c44 .elementor-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #ca9700 !important;
+}
+
+@media (max-width: 767px) {
+  .elementor-element-a13e8cb .elementor-heading-title,
+  .elementor-element-530944c .elementor-heading-title,
+  .elementor-element-e89904e .elementor-heading-title,
+  .elementor-element-025f039 .elementor-heading-title,
+  .elementor-element-1aa3925 .elementor-heading-title,
+  .elementor-element-51b0683 .elementor-heading-title,
+  .elementor-element-2d6a637 .elementor-heading-title,
+  .elementor-element-6b74a856 .elementor-heading-title,
+  .elementor-element-5ca08401 .elementor-heading-title {
+    font-size: clamp(1.55rem, 5.5vw, 1.95rem) !important;
+  }
+
+  .elementor-653 .elementor-element-c46157c .elementor-heading-title,
+  .elementor-loop-container h3.elementor-heading-title,
+  .elementor-widget-theme-post-title .elementor-heading-title {
+    font-size: 1.15rem !important;
+  }
+
+  .elementor-element-663aed9 .elementor-heading-title,
+  .elementor-element-17c8105 .elementor-heading-title {
+    font-size: clamp(1.35rem, 5vw, 1.7rem) !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   Page loader — covers FOUC / empty flash between routes
+   --------------------------------------------------------- */
+
+.oglo-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: #fdfdfd;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.oglo-loader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.oglo-loader__mark {
+  font-family: var(--oglo-font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: 0.02em;
+  color: #161616;
+}
+
+.oglo-loader__mark span {
+  color: #ff182a;
+}
+
+.oglo-loader__bar {
+  width: min(180px, 42vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ececec;
+}
+
+.oglo-loader__bar::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffed00, #ff182a);
+  animation: oglo-loader-slide 0.9s ease-in-out infinite;
+}
+
+@keyframes oglo-loader-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+/* ---------------------------------------------------------
+   Private Label — PDF stepper (merged shelf sections)
+   --------------------------------------------------------- */
+
+.pls-section-hidden {
+  display: none !important;
+}
+
+.pls-hero-band {
+  margin: 0 0 1.25rem !important;
+}
+
+.pls-hero-band [data-id="879daad"] {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  min-height: min(48vw, 400px) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.pls-section {
+  --pls-burgundy: #ff182a;
+  --pls-burgundy-deep: #c41020;
+  --pls-red: #ff182a;
+  --pls-pink: #ffe8ea;
+  --pls-pink-soft: #fff5f6;
+  --pls-yellow: #ffed00;
+  --pls-navy: #161616;
+  --pls-blue: #0861c5;
+  --pls-blue-soft: #edf5fc;
+  --pls-muted: #5c5c5c;
+}
+
+.pls-hero-copy {
+  text-align: center !important;
+  align-items: center !important;
+  max-width: 820px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.pls-eyebrow .elementor-heading-title {
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: rgba(107, 21, 32, 0.72) !important;
+}
+
+.pls-hero-title .elementor-heading-title {
+  font-family: var(--oglo-font-display) !important;
+  font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  color: var(--pls-burgundy, #6b1520) !important;
+}
+
+.pls-hero-lead {
+  max-width: 34rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.pls-hero-lead p {
+  color: rgba(107, 21, 32, 0.72) !important;
+  font-size: 1rem !important;
+}
+
+.elementor-element-c2fc875 {
+  --pls-burgundy: #ff182a;
+  --pls-burgundy-deep: #c41020;
+  --pls-red: #ff182a;
+  --pls-pink: #ffe8ea;
+  --pls-pink-soft: #fff5f6;
+  --pls-yellow: #ffed00;
+  --pls-navy: #161616;
+  --pls-blue: #0861c5;
+  --pls-blue-soft: #edf5fc;
+  --pls-muted: #5c5c5c;
+}
+
+.elementor-element-c2fc875,
+.elementor-element-c2fc875.e-con {
+  max-width: 1180px !important;
+  width: min(1180px, calc(100% - 2rem)) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.elementor-element-c2fc875 > .e-con-inner {
+  max-width: 1180px !important;
+  width: 100% !important;
+}
+
+.pls-section [data-id="3f10f12"],
+.pls-section [data-id="3f10f12"].e-con {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 100% !important;
+  --width: 100% !important;
+  --container-widget-width: 100% !important;
+}
+
+.pls-section > .e-con-inner > [data-id="65d80c4"],
+.pls-section > .e-con-inner > [data-id="3f10f12"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.pls-section [data-id="3f10f12"] > .e-con-inner {
+  display: block !important;
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.pls-section [data-id="65d80c4"] {
+  width: 100% !important;
+}
+
+.pls-root {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1180px;
+  margin: 1.25rem auto 2rem;
+  font-family: var(--oglo-font-body);
+  color: var(--pls-navy);
+  box-sizing: border-box;
+}
+
+.pls-layout {
+  min-width: 0;
+}
+
+.pls-main {
+  min-width: 0;
+}
+
+.pls-card {
+  background: #fff;
+  border: 1px solid rgba(22, 22, 22, 0.1);
+  border-radius: 12px;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  box-shadow: 0 14px 36px rgba(22, 22, 22, 0.05);
+}
+
+.pls-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(22, 22, 22, 0.1);
+}
+
+.pls-root .pls-step,
+.pls-root button.pls-step {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--pls-muted) !important;
+  font: inherit !important;
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  cursor: pointer;
+  padding: 0.2rem 0.1rem 0.75rem !important;
+}
+
+.pls-step::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.85rem;
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.pls-step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: var(--pls-blue-soft);
+  color: var(--pls-burgundy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.pls-root .pls-step.is-active {
+  color: #ff182a !important;
+}
+
+.pls-root .pls-step.is-active::after {
+  background: #ff182a;
+}
+
+.pls-root .pls-step.is-active .pls-step__num {
+  background: #ff182a !important;
+  color: #fff !important;
+}
+
+.pls-root .pls-step.is-done {
+  color: #161616 !important;
+}
+
+.pls-root .pls-step.is-done .pls-step__num {
+  background: #0861c5 !important;
+  color: #fff !important;
+}
+
+.pls-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pls-panel__title {
+  margin: 0 0 1.15rem;
+  font-family: var(--oglo-font-display);
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--pls-navy);
+}
+
+.pls-group {
+  margin-bottom: 1.25rem;
+}
+
+.pls-label {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pls-burgundy);
+}
+
+.pls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.pls-root .pls-choice,
+.pls-root button.pls-choice {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.55rem;
+  height: 100%;
+  min-height: 148px;
+  padding: 1.15rem 0.55rem 0.75rem !important;
+  border: 1.5px solid rgba(22, 22, 22, 0.12) !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  background-image: none !important;
+  color: #161616 !important;
+  font: inherit !important;
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: normal !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pls-root .pls-choice__check {
+  position: absolute !important;
+  top: 0.45rem !important;
+  right: 0.45rem !important;
+  left: auto !important;
+  width: 1.1rem !important;
+  height: 1.1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ff182a !important;
+  opacity: 0;
+  transform: scale(0.7);
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.pls-choice__media,
+.pls-choice__q {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 68px !important;
+  width: 100% !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  overflow: hidden !important;
+}
+
+.pls-root .pls-choice__img,
+.pls-root button.pls-choice img {
+  width: 58px !important;
+  height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.pls-choice__q {
+  color: #0861c5;
+  font-family: var(--oglo-font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pls-choice__label {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden !important;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 2.45em;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.pls-root .pls-choice:hover,
+.pls-root button.pls-choice:hover {
+  transform: translateY(-1px);
+  border-color: #0861c5 !important;
+  background: #fff !important;
+  color: #161616 !important;
+}
+
+.pls-root .pls-choice:hover .pls-choice__label,
+.pls-root .pls-choice.is-selected .pls-choice__label {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.pls-root .pls-choice.is-selected,
+.pls-root button.pls-choice.is-selected {
+  border-color: #ff182a !important;
+  color: #161616 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 1px #ff182a !important;
+}
+
+.pls-root .pls-choice.is-selected .pls-choice__check {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.pls-root .pls-choice__check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / 55% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.2 11.3 2.9 8l1.1-1.1 2.2 2.2 5-5L12.3 5z'/%3E%3C/svg%3E");
+}
+
+.pls-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.pls-root .pls-btn,
+.pls-root button.pls-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 3.15rem !important;
+  padding: 0.7rem 1.35rem !important;
+  border-radius: 8px !important;
+  border: 0 !important;
+  font: inherit !important;
+  font-family: var(--oglo-font-display) !important;
+  font-size: 1.05rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  background-image: none !important;
+}
+
+.pls-root .pls-btn--primary,
+.pls-root button.pls-btn--primary {
+  background: #ffed00 !important;
+  background-color: #ffed00 !important;
+  color: #161616 !important;
+  box-shadow: 0 5px 0 #d6c500 !important;
+  border: 0 !important;
+}
+
+.pls-root .pls-btn--back,
+.pls-root button.pls-btn--back {
+  min-height: auto !important;
+  padding: 0.35rem 0.15rem !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--pls-burgundy) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  font-family: var(--oglo-font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+}
+
+.pls-root .pls-btn--ghost,
+.pls-root button.pls-btn--ghost {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #6b1520 !important;
+  border: 1.5px solid rgba(107, 21, 32, 0.22) !important;
+  box-shadow: none !important;
+}
+
+.pls-brief {
+  position: sticky;
+  top: 1rem;
+  background: var(--pls-blue-soft);
+  color: var(--pls-navy);
+  border: 1px solid rgba(31, 79, 138, 0.12);
+  border-radius: 18px;
+  padding: 1.25rem 1.15rem 1.15rem;
+  min-height: 320px;
+}
+
+.pls-brief__accent {
+  width: 2.4rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--pls-yellow);
+  margin-bottom: 0.7rem;
+}
+
+.pls-brief__title {
+  margin: 0;
+  font-family: var(--oglo-font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--pls-blue);
+}
+
+.pls-brief__sub {
+  margin: 0.4rem 0 1rem;
+  font-size: 0.88rem;
+  color: var(--pls-muted);
+}
+
+.pls-brief__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pls-brief__list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.15rem 0.7rem;
+  align-items: center;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(31, 79, 138, 0.1);
+}
+
+.pls-brief__media {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 6px;
+  background: #f4f7fa;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pls-brief__media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+.pls-brief__media span {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--pls-muted);
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+}
+
+.pls-brief__list li > span:not(.pls-brief__media) {
+  grid-column: 2;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pls-blue);
+  opacity: 1;
+}
+
+.pls-brief__list li strong {
+  grid-column: 2;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--pls-navy);
+}
+
+.pls-brief__list li.is-empty strong {
+  color: var(--pls-muted);
+  font-weight: 500;
+}
+
+.pls-brief__list button {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--pls-blue);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pls-brief__wa {
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(31, 79, 138, 0.12);
+  font-size: 0.9rem;
+  color: var(--pls-muted);
+}
+
+.pls-brief__wa a {
+  color: var(--pls-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pls-form-slot .elementor-form {
+  margin: 0 !important;
+}
+
+.pls-form-slot .elementor-form-fields-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem !important;
+}
+
+.pls-form-slot .elementor-field-group {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.pls-form-slot .elementor-field-group-message {
+  grid-column: 1 / -1;
+}
+
+.pls-form-slot .elementor-field-label {
+  color: var(--pls-burgundy) !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+}
+
+.pls-form-slot .elementor-field-textual,
+.pls-form-slot select,
+.pls-form-slot textarea {
+  border-color: rgba(107, 21, 32, 0.18) !important;
+  border-radius: 10px !important;
+  background: #faf6f6 !important;
+}
+
+.pls-hidden-field,
+.pls-native-submit-hidden {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .pls-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pls-brief {
+    position: static;
+  }
+
+  .pls-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pls-root .pls-step,
+  .pls-root button.pls-step {
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.35rem;
+    font-size: 0.68rem !important;
+    text-align: center !important;
+    padding: 0.15rem 0.15rem 0.75rem !important;
+  }
+
+  .pls-step__label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .pls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .pls-card {
+    padding: 0.95rem 0.8rem 1.1rem;
+    border-radius: 14px;
+  }
+
+  .pls-root .pls-choice,
+  .pls-root button.pls-choice {
+    min-height: 156px;
+  }
+
+  .pls-choice__media,
+  .pls-choice__q {
+    flex-basis: 72px !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+  }
+
+  .pls-root .pls-choice__img,
+  .pls-root button.pls-choice img {
+    width: 64px !important;
+    height: 64px !important;
+    max-width: 64px !important;
+    max-height: 64px !important;
+  }
+}
+
+/* =========================================================
+   Site-wide responsiveness — tablet focus + mobile polish
+   Elementor desktop kicks in at 1025px; tablet is ~768–1024.
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  /* Keep content from kissing viewport edges */
+  .elementor-location-header.e-con,
+  .elementor-location-header > .e-con,
+  header.e-con.e-parent {
+    --padding-left: 16px !important;
+    --padding-right: 16px !important;
+  }
+
+  /* Headings wrap cleanly — no optical clip on tablet */
+  .elementor h1.elementor-heading-title,
+  .elementor h2.elementor-heading-title {
+    overflow-wrap: break-word;
+    word-break: normal;
+    max-width: 100%;
+  }
+
+  /* Hero / paired CTAs: allow wrap instead of horizontal squeeze */
+  .elementor-element-d0ff39f,
+  .elementor-element-f06715b,
+  .elementor .e-con:has(> a.cta-button-primary + a.cta-button-primary),
+  .elementor .e-con:has(> a.cta-button-primary + a.cta-button-secondary),
+  .elementor .e-con:has(> .elementor-widget-button + .elementor-widget-button) {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    row-gap: 0.75rem !important;
+    column-gap: 0.75rem !important;
+  }
+
+  .elementor a.cta-button-primary,
+  .elementor a.cta-button-secondary,
+  .elementor a.e-button-base {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .elementor .squircle,
+  .elementor [id="oglo-red-multiply"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Images never blow past container */
+  .elementor img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Roasting / section side insets */
+  .elementor-element-63170c0a {
+    --padding-left: 20px !important;
+    --padding-right: 20px !important;
+  }
+}
+
+/* Narrow tablet / large phone landscape */
+@media (max-width: 900px) {
+  .pls-steps {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  .pls-root .pls-step,
+  .pls-root button.pls-step {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 0.55rem 0.65rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  .pls-step__label {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .elementor-form-fields-wrapper {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .elementor-location-header.e-con,
+  .elementor-location-header > .e-con,
+  header.e-con.e-parent {
+    --padding-left: 12px !important;
+    --padding-right: 12px !important;
+  }
+
+  /* Stack hero CTA pair vertically */
+  .elementor-element-d0ff39f,
+  .elementor-element-f06715b {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .elementor-element-d0ff39f > a.cta-button-primary,
+  .elementor-element-d0ff39f > a.cta-button-secondary,
+  .elementor-element-f06715b > a.cta-button-primary,
+  .elementor-element-f06715b > a.cta-button-secondary {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  .elementor h1.elementor-heading-title {
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .elementor h2.elementor-heading-title {
+    font-size: clamp(1.4rem, 5.4vw, 1.85rem) !important;
+  }
+
+  /* Footer / multi-column stacks */
+  .elementor-location-footer .e-con,
+  .elementor-location-footer .e-con-inner {
+    flex-wrap: wrap !important;
+  }
+
+  /* Off-canvas language spacing */
+  .e-off-canvas .oglo-lang-item {
+    margin-top: 0.35rem;
+  }
+
+  .e-off-canvas .oglo-lang-sub a {
+    padding: 0.45rem 0.25rem !important;
+  }
+}
+
+/* Mid tablet portrait — keep 2-up cards readable */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .elementor h1.elementor-heading-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.45rem) !important;
+  }
+
+  .elementor-element-d0ff39f > a.cta-button-primary,
+  .elementor-element-d0ff39f > a.cta-button-secondary {
+    flex: 1 1 220px;
+    min-width: 200px;
+    text-align: center !important;
+  }
+
+  /* Hero mascot is desktop-scale absolute art — hide on tablet (already hidden on mobile) */
+  .elementor-element-7ba81b5 {
+    display: none !important;
+  }
+
+  /* Hero content needs breathing room under sticky header */
+  .elementor-element-54bff5f {
+    --padding-top: 5.5rem !important;
+    --padding-bottom: 3.5rem !important;
+  }
+
+  .elementor-element-54bff5f .e-con-inner {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .elementor-element-7c8b44a {
+    width: 100% !important;
+    max-width: 36rem !important;
+  }
+
+  /* Capability cards: stack or 2-col instead of cramped 3 */
+  .elementor-element-320f35a {
+    flex-wrap: wrap !important;
+  }
+
+  .elementor-element-320f35a > .e-con,
+  .elementor-element-320f35a > .e-con-inner > .e-con {
+    flex: 1 1 280px !important;
+    max-width: 100% !important;
+  }
+
+  /* Private-label stepper: 2-col choices, comfortable step bar */
+  .pls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .pls-layout {
+    gap: 1.25rem !important;
+  }
+
+  .pls-brief {
+    position: static !important;
+  }
+
+  /* Loop cards: 2 columns max on tablet */
+  .elementor-loop-container.elementor-grid,
+  .elementor-grid.elementor-posts-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* =========================================================
+   Contact — Direct Contacts card (PDF layout)
+   ========================================================= */
+
+.elementor-element-3951297.odc-host,
+.odc-host {
+  display: block !important;
+  background: transparent !important;
+  padding: 0 !important;
+  --padding-top: 0 !important;
+  --padding-bottom: 0 !important;
+  --padding-left: 0 !important;
+  --padding-right: 0 !important;
+  box-shadow: none !important;
+}
+
+.elementor-element-e353f72 {
+  --padding-top: 5rem !important;
+  --padding-bottom: 3.5rem !important;
+  margin-top: 1.25rem !important;
+}
+
+@media (min-width: 1025px) {
+  .elementor-element-e353f72 {
+    --padding-top: 7.5rem !important;
+    margin-top: 2.5rem !important;
+  }
+}
+
+.odc-root {
+  width: 100%;
+}
+
+.odc-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.45fr);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(22, 22, 22, 0.12);
+  min-height: 420px;
+}
+
+.odc-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 1.6rem 1.4rem;
+  background: #ff182a;
+  color: #fff;
+  overflow: hidden;
+}
+
+.odc-brand__eyebrow {
+  margin: 0;
+  font-family: var(--oglo-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.odc-brand__title {
+  margin: 0;
+  font-family: var(--oglo-font-display);
+  font-size: clamp(2.4rem, 4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+.odc-brand__title span {
+  color: #ffed00;
+}
+
+.odc-brand__mascot {
+  align-self: flex-start;
+  width: min(210px, 70%);
+  aspect-ratio: 1;
+  margin-top: auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ffed00 0 58%, transparent 59%),
+    repeating-radial-gradient(circle at center, transparent 0 10px, rgba(255, 24, 42, 0.35) 10px 11px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.odc-brand__mascot img {
+  width: 78%;
+  height: auto;
+  display: block;
+  transform: translateY(6%);
+}
+
+.odc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.7rem 1.7rem 1.35rem;
+  background: #fff;
+}
+
+.odc-panel__heading {
+  margin: 0;
+  font-family: var(--oglo-font-display);
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #0b1f3a;
+}
+
+.odc-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.odc-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid rgba(15, 35, 70, 0.1);
+}
+
+.odc-row:first-child {
+  padding-top: 0.15rem;
+}
+
+.odc-row__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #e8f1fb;
+  color: #0861c5;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.odc-row__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.odc-row__copy {
+  min-width: 0;
+}
+
+.odc-row__title {
+  display: block;
+  font-family: var(--oglo-font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ff182a;
+}
+
+.odc-row__desc {
+  margin: 0.2rem 0 0;
+  font-family: var(--oglo-font-body);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: rgba(29, 29, 29, 0.68);
+}
+
+.odc-row__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--oglo-font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0861c5 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.odc-row__action:hover {
+  text-decoration: underline !important;
+}
+
+.odc-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  background: #eaf3fc;
+  border: 1px solid rgba(8, 97, 197, 0.12);
+}
+
+.odc-whatsapp__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #0b1f3a;
+  font-family: var(--oglo-font-display);
+  font-size: 1.05rem;
+}
+
+.odc-whatsapp__icon {
+  width: 28px;
+  height: 28px;
+  color: #0861c5;
+  display: grid;
+  place-items: center;
+}
+
+.odc-whatsapp__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.odc-whatsapp__phone {
+  margin: 0.2rem 0 0 2rem;
+  font-family: var(--oglo-font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1d1d1d;
+}
+
+.odc-whatsapp__cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem;
+  height: 2.85rem !important;
+  min-height: 2.85rem !important;
+  max-height: 2.85rem !important;
+  padding: 0.55rem 1.15rem 0.4rem !important;
+  border-radius: 8px !important;
+  background: #ffed00 !important;
+  color: #1d1d1d !important;
+  border: 1px solid #ca9700 !important;
+  border-bottom-width: 4px !important;
+  box-shadow: none !important;
+  font-family: var(--oglo-font-display) !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+
+.odc-whatsapp__cta:hover {
+  transform: translateY(-1px);
+}
+
+.odc-follow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--oglo-font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: rgba(29, 29, 29, 0.72);
+}
+
+.odc-follow__icons {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.odc-social {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(8, 97, 197, 0.35);
+  color: #0861c5;
+  display: grid;
+  place-items: center;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.odc-social svg {
+  width: 16px;
+  height: 16px;
+}
+
+.odc-social:hover {
+  background: #0861c5;
+  border-color: #0861c5;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .odc-card {
+    grid-template-columns: 1fr;
+  }
+
+  .odc-brand {
+    min-height: 240px;
+  }
+
+  .odc-brand__mascot {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.75rem;
+    width: 140px;
+  }
+
+  .odc-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7rem 0.85rem;
+  }
+
+  .odc-row__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .odc-whatsapp {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .odc-whatsapp__cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .odc-panel,
+  .odc-brand {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .odc-brand__title {
+    font-size: 2.2rem;
+  }
 }
