@@ -1,3 +1,5 @@
+import { appPathname, withBase } from "./basePath.js";
+
 const COPY = {
   en: {
     eyebrow: "Oglonuts private label",
@@ -89,8 +91,13 @@ const ICONS = {
 
 const QUESTION_MARK = `<span class="pls-choice__q" aria-hidden="true">?</span>`;
 
-function choiceMedia(value) {
+function iconSrc(value) {
   const src = ICONS[value];
+  return src ? withBase(src) : "";
+}
+
+function choiceMedia(value) {
+  const src = iconSrc(value);
   if (src) {
     return `<span class="pls-choice__media"><img class="pls-choice__img" src="${src}" alt="" loading="lazy" decoding="async" /></span>`;
   }
@@ -100,19 +107,18 @@ function choiceMedia(value) {
 
 function briefMedia(value) {
   if (!value) return `<span aria-hidden="true">…</span>`;
-  const src = ICONS[value];
+  const src = iconSrc(value);
   if (src) return `<img src="${src}" alt="" loading="lazy" decoding="async" />`;
   if (value === "Not sure yet" || value === "To define") return `<span aria-hidden="true">?</span>`;
   return `<span aria-hidden="true">•</span>`;
 }
 
 function detectLang(root) {
-  const path = window.location.pathname;
+  const path = appPathname();
   if (path.startsWith("/fr")) return "fr";
   if (path.startsWith("/es")) return "es";
   if (path.startsWith("/ru")) return "ru";
-  const htmlLang = document.documentElement.lang || "";
-  if (htmlLang.startsWith("fr")) return "fr";
+  const htmlLang = document.documentElement.lang || "";  if (htmlLang.startsWith("fr")) return "fr";
   return "en";
 }
 

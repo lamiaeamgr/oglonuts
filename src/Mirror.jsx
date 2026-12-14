@@ -1,18 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { withBase } from "./cms/basePath.js";
 import { mountDirectContacts } from "./cms/directContacts.js";
 import { mountInlineEditor } from "./cms/inlineEditor.js";
 import { mountLanguageMenus } from "./cms/languageMenu.js";
 import { mountPrivateLabelStepper } from "./cms/privateLabelStepper.js";
 
 const SKIP_SRC = /googletagmanager|google-analytics|gtag|google-site-kit|hostinger|googlesitekit|emoji-release|wp-emoji/i;
-
-/** Resolve app-relative assets under Vite `base` (e.g. /oglonuts/ on GitHub Pages). */
-function withBase(path) {
-  if (!path || /^https?:\/\//i.test(path)) return path;
-  const base = import.meta.env.BASE_URL || "/";
-  return `${base}${String(path).replace(/^\//, "")}`;
-}
 
 function repairVideos(root) {
   root.querySelectorAll("video.elementor-background-video-hosted").forEach((video) => {

@@ -1,3 +1,5 @@
+import { appPathname } from "./basePath.js";
+
 const COPY = {
   en: {
     eyebrow: "Contact OgloNuts",
@@ -177,7 +179,7 @@ const MASCOT =
   "https://oglonuts.com/wp-content/uploads/2026/05/Oglo-Mascot%E2%84%A2.svg";
 
 function detectLang(root) {
-  const path = window.location.pathname || "";
+  const path = appPathname();
   if (path.startsWith("/fr")) return "fr";
   if (path.startsWith("/es")) return "es";
   if (path.startsWith("/ru")) return "ru";
